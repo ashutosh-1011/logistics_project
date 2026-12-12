@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Logistics Early Warning System
 
 A machine-learning-powered application designed to predict potential delivery delays and help logistics teams identify high-risk shipments before they become operational problems.
@@ -232,3 +233,6 @@ GitHub: [Your GitHub Profile](https://github.com/)
 ---
 
 If you find this project interesting, consider giving the repository a star.
+=======
+# logistics_project
+>>>>>>> 300a1955cf82a9fbe801e79284dd7971d522f2fd
