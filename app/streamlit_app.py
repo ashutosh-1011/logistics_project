@@ -5,7 +5,10 @@ from datetime import datetime
 import requests
 import streamlit as st
 
-API_BASE = os.environ.get("API_BASE", "http://127.0.0.1:8000")
+API_BASE = st.secrets.get(
+    "API_BASE",
+    os.environ.get("API_BASE", "http://127.0.0.1:8000")
+).rstrip("/")
 META_URL = f"{API_BASE}/metadata"
 PREDICT_URL = f"{API_BASE}/predict"
 EXPLAIN_URL = f"{API_BASE}/explain"
