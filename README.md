@@ -1,9 +1,16 @@
-<<<<<<< HEAD
 # Logistics Early Warning System
 
 A machine-learning-powered application designed to predict potential delivery delays and help logistics teams identify high-risk shipments before they become operational problems.
 
 The system combines a FastAPI backend with an interactive Streamlit dashboard to assess shipment risk, estimate late-delivery probability, and recommend appropriate actions.
+
+## Live Demo
+
+Try the deployed application:
+
+**[Launch Logistics Early Warning System](https://logisticsproject.streamlit.app/)**
+
+The dashboard allows users to assess shipment risk and review delivery-delay predictions.
 
 ---
 
@@ -42,7 +49,7 @@ The Logistics Early Warning System uses shipment-related information to estimate
 | Python | Core programming language |
 | FastAPI | Backend REST API |
 | Streamlit | Interactive dashboard |
-| Scikit-learn | Machine learning |
+| LightGBM | Machine learning model |
 | Pandas | Data processing |
 | NumPy | Numerical operations |
 | Uvicorn | ASGI server |
@@ -54,22 +61,28 @@ The Logistics Early Warning System uses shipment-related information to estimate
 
 ```text
 logistics_project/
-│
+├── .streamlit/
+│   └── config.toml
 ├── app/
+│   ├── __init__.py
 │   ├── main.py
-│   └── streamlit_app.py
-│
-├── data/
-├── models/
+│   ├── streamlit_app.py
+│   └── model/
+│       ├── logistics_model.pkl
+│       ├── model_features.pkl
+│       └── model_metadata.json
+├── docs/
+│   └── architecture.md
+├── monitoring/
+│   └── drift.py
 ├── tests/
-│
-├── generate_data.py
-├── predict.py
-├── scoring.py
-├── train_model.py
-│
+│   ├── test_api.py
+│   └── test_model_and_drift.py
+├── Dockerfile
+├── MODEL_CARD.md
 ├── requirements.txt
-├── .gitignore
+├── start.sh
+├── training.ipynb
 └── README.md
 ```
 
@@ -80,7 +93,7 @@ logistics_project/
 ### 1. Clone the Repository
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone https://github.com/ashutosh-1011/logistics_project.git
 cd logistics_project
 ```
 
@@ -107,7 +120,7 @@ pip install -r requirements.txt
 
 ---
 
-## Running the Application
+## Running the Application Locally
 
 The application consists of two components: the FastAPI backend and the Streamlit dashboard.
 
@@ -193,16 +206,20 @@ The example illustrates a successful test case. Actual predictions depend on the
 
 ## Testing
 
-The following components have been manually checked during local development:
+The project includes automated tests for API behavior, model predictions, and drift-monitoring functionality.
 
-- FastAPI application startup.
-- API health endpoint.
-- Metadata endpoint.
-- Shipment prediction endpoint.
-- Prediction explanation endpoint.
-- Streamlit dashboard integration.
+Run the test suite from the repository root:
 
-Automated test results should be updated after running the final test suite.
+```bash
+pytest
+```
+
+---
+
+## Deployment
+
+- **Live application:** https://logisticsproject.streamlit.app/
+- **Source code:** https://github.com/ashutosh-1011/logistics_project
 
 ---
 
@@ -213,7 +230,7 @@ Automated test results should be updated after running the final test suite.
 - Historical shipment analytics.
 - Interactive route-risk visualization.
 - Model performance monitoring.
-- Cloud deployment and CI/CD integration.
+- Continuous integration and deployment.
 - Advanced explainability using SHAP.
 
 ---
@@ -226,13 +243,4 @@ This project is intended as a decision-support tool for identifying potential de
 
 ## Author
 
-**Your Name**
-
-GitHub: [Your GitHub Profile](https://github.com/)
-
----
-
-If you find this project interesting, consider giving the repository a star.
-=======
-# logistics_project
->>>>>>> 300a1955cf82a9fbe801e79284dd7971d522f2fd
+GitHub: [ashutosh-1011](https://github.com/ashutosh-1011)
